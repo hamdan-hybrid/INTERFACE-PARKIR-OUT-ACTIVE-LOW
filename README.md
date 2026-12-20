@@ -121,7 +121,7 @@ Barrier gate sudah ada di lokasi, tidak termasuk daftar ini.
 
 | Dari | Ke |
 |------|----|
-| ESP32 **GPIO2** | IN modul relay **active LOW** (jumper **L** jika ada). LOW = buka (pulsa 1 detik), diam = HIGH |
+| ESP32 **GPIO27** | IN modul relay **active LOW** (jumper **L** jika ada). LOW = buka (pulsa 1 detik), diam = HIGH |
 | Step down 5,0V **OUT+** | pin **5V** ESP32 + DC+ modul relay |
 | Step down **OUT−** | **GND** ESP32 + DC− modul relay |
 | Adaptor 12V (lewat socket DC) | IN+ / IN− step down |
@@ -130,9 +130,8 @@ Barrier gate sudah ada di lokasi, tidak termasuk daftar ini.
 Atur tegangan step down dengan multimeter **sebelum** disambung ke ESP32. Lebih dari 5,5 V
 bisa merusak ESP32.
 
-Jangan pasang resistor dari GPIO2 ke GND (relay active LOW justru menyala) dan jangan pull-up di
-GPIO2 (upload bisa gagal). Jika palang sempat bergerak sendiri saat ESP32 dinyalakan, pindahkan
-relay ke GPIO27 + resistor 10k dari GPIO27 ke 3V3, lalu ubah `PIN_RELAY` di source dan build ulang.
+Jangan pasang resistor dari GPIO27 ke GND (relay active LOW justru menyala). Kabel IN relay di
+GPIO27, bukan GPIO2 (firmware sebelum 2026.12.20-2 memakai GPIO2).
 
 ## Uji
 
